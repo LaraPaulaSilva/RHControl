@@ -1,0 +1,78 @@
+@page
+@model RHControl.Pages_Funcionario.EditModel
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>Funcionario</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Funcionario.IdFuncionario" />
+            <div class="form-group">
+                <span class="text-danger">*</span>
+                <label asp-for="Funcionario.NomeFuncionario" class="control-label"></label>
+                <input asp-for="Funcionario.NomeFuncionario" class="form-control" />
+                <span asp-validation-for="Funcionario.NomeFuncionario" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <span class="text-danger">*</span>
+                <label asp-for="Funcionario.CPF" class="control-label"></label>
+                <input asp-for="Funcionario.CPF" class="form-control" />
+                <span asp-validation-for="Funcionario.CPF" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <span class="text-danger">*</span>
+                <label asp-for="Funcionario.Email" class="control-label"></label>
+                <input asp-for="Funcionario.Email" class="form-control" />
+                <span asp-validation-for="Funcionario.Email" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <span class="text-danger">*</span>
+                <label asp-for="Funcionario.Telefone" class="control-label"></label>
+                <input asp-for="Funcionario.Telefone" class="form-control" />
+                <span asp-validation-for="Funcionario.Telefone" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <span class="text-danger">*</span>
+                <label asp-for="Funcionario.DataNascimento" class="control-label"></label>
+                <input asp-for="Funcionario.DataNascimento" class="form-control" />
+                <span asp-validation-for="Funcionario.DataNascimento" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <span class="text-danger">*</span>
+                <label asp-for="Funcionario.DataContratacao" class="control-label"></label>
+                <input asp-for="Funcionario.DataContratacao" class="form-control" />
+                <span asp-validation-for="Funcionario.DataContratacao" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <span class="text-danger">*</span>
+                <label asp-for="Funcionario.Salario" class="control-label"></label>
+                <input asp-for="Funcionario.Salario" class="form-control" />
+                <span asp-validation-for="Funcionario.Salario" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <span class="text-danger">*</span>
+                <label asp-for="Funcionario.IdCargo" class="control-label"></label>
+                <select asp-for="Funcionario.IdCargo" class="form-control" asp-items="ViewBag.IdCargo"></select>
+                <span asp-validation-for="Funcionario.IdCargo" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="./Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,29 @@
+﻿@page "~/RelatorioFuncionarios/{skip?}/{take?}"
+@model RelatorioFuncionariosModel
+
+@{
+    ViewData["Title"] = ">Relatório de Funcionários";
+}  
+<h2>Relatório de Funcionários</h2>
+
+<table class="table table-bordered table-striped">
+    <thead>
+    <tr>
+        <th>Nome</th>
+        <th>CPF</th>
+        <th>Cargo</th>
+        <th>Data Contratação</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var f in Model.Funcionarios)
+    {
+        <tr>
+            <td>@f.NomeFuncionario</td>
+            <td>@f.CPF</td>
+            <td>@f.Cargo?.NomeCargo</td>
+            <td>@f.DataContratacao.ToShortDateString()</td>
+        </tr>
+    }
+    </tbody>
+</table>

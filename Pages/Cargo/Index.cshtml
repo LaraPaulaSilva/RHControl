@@ -1,0 +1,98 @@
+@page
+@model RHControl.Pages_Cargo.IndexModel
+
+@{
+    ViewData["Title"] = "Cargos";
+}   
+
+<h1>Cargos</h1>
+
+<p>
+    <a asp-page="Create" class="btn btn-outline-success mb-3">
+        Novo Cargo
+    </a>
+</p>
+
+<form method="get" class="filter-bar mb-4"/>
+<input type="text"
+       name="Search"
+       value="@Model.Search"
+       placeholder="Pesquisar Cargo..." />
+
+<select name="Order">
+    <option value="">Ordenar por</option>
+    <option value="asc" selected="@(Model.Order == "asc")">A → Z</option>
+    <option value="desc" selected="@(Model.Order == "desc")">Z → A</option>
+</select>
+
+<button type="submit" class="btn btn-primary">
+    Pesquisar
+</button>
+
+@if (Model.Cargo == null || !Model.Cargo.Any())
+{
+        
+    <div class="empty-state">
+        <p>Nenhum Cargo encontrado.</p>
+    </div>
+}
+else
+{
+        
+    <div class="table-container">
+        <table class="table table-custom align-middle">
+            
+            <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.Cargo[0].NomeCargo)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Cargo[0].Descricao)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Cargo[0].DataCriacao)
+                </th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            @foreach (var item in Model.Cargo)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.NomeCargo)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Descricao)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.DataCriacao)
+                    </td>
+                    <td class="text-center">
+                        <a asp-page="./Edit"
+                           asp-route-id="@item.IdCargo"
+                           class="btn btn-sm btn-outline-primary me-1">
+                            Editar
+                        </a>
+
+                        <a asp-page="./Details"
+                           asp-route-id="@item.IdCargo"
+                           class="btn btn-sm btn-outline-info me-1">
+                            Detalhes
+                        </a>
+
+                        <a asp-page="./Delete"
+                           asp-route-id="@item.IdCargo"
+                           class="btn btn-sm btn-outline-danger">
+                            Excluir
+                        </a>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}
+
+

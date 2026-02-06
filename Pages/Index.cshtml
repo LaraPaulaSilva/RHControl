@@ -1,0 +1,90 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Início";
+}
+
+<div class="home-container">
+
+    <div class="hero-card">
+        <h1 class="hero-title">Bem-vindo ao <span>RHControl</span></h1>
+        <p class="hero-subtitle">
+            Sistema de gestão de funcionários e cargos desenvolvido em ASP.NET Core.
+        </p>
+
+        <div class="hero-buttons">
+            <a asp-page="/Funcionario/Index" class="btn-main">Gerenciar Funcionários</a>
+            <a asp-page="/Cargo/Index" class="btn-main">Gerenciar Cargos</a>
+            <a asp-page="/RelatorioFuncionarios" class="btn-main"> Gerar Relatórios </a>
+
+        </div>
+    </div>
+
+</div>
+
+<style>
+    .home-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 60px 20px;
+        background: #f4f7fb;
+        min-height: 80vh;
+    }
+
+    .hero-card {
+        background: #ffffff;
+        padding: 40px;
+        border-radius: 18px;
+        text-align: center;
+        max-width: 700px;
+        width: 100%;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+    }
+
+    .hero-title {
+        font-size: 40px;
+        font-weight: 700;
+        color: #3b3b3b;
+        margin-bottom: 15px;
+    }
+
+    .hero-title span {
+        color: #4a6cf7;
+    }
+
+    .hero-subtitle {
+        font-size: 18px;
+        color: #6b6b6b;
+        margin-bottom: 35px;
+    }
+
+    .hero-buttons a {
+        padding: 14px 24px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-size: 18px;
+        font-weight: 600;
+        transition: 0.2s;
+        display: inline-block;
+        margin: 5px;
+    }
+
+    .btn-main {
+        background: #4a6cf7;
+        color: white;
+    }
+
+    .btn-main:hover {
+        background: #3b59d4;
+    }
+
+    .btn-secondary {
+        background: #eef2ff;
+        color: #4a6cf7;
+    }
+
+    .btn-secondary:hover {
+        background: #e2e7ff;
+    }
+</style>
